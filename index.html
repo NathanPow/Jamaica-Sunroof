@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jamaica Sunroof</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!--Leaflet.js used for mapping-->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+
+     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""   defer></script>
+
+
+     <!--ensure to load index.js last-->
+     <script src="index.js" defer></script>
+</head>
+
+<body>
+    <!--Header Content-->
+    <header>
+        <div class="header-content">
+        <h1>☀️ Jamaica Solar Potential</h1>
+        <p>Calculate your solar energy savings and return on investment</p>
+        <nav>
+            <a href="#map">Solar Map</a>
+            <a href="#calculator">Energy Calculator</a>
+            <a href="#roi">ROI Calculator</a>
+            <a href="side pages/report.html" target="_blank">Report</a>
+            <a href="side pages/help.html" target="_blank">Help</a>
+        </nav>
+        </div> 
+    </header>
+    
+
+    <!--Main Content-->
+    <main>
+        <!--Map Section-->
+        <section id="map" class="section">
+        <h2>Jamaica Solar Potential Map</h2>
+        <div id="jamaica-map">
+        
+        </div>
+         </section>
+
+
+     <!-- Solar Power Calculator Section -->
+<section id="calculator" class="section">
+    <h2>Solar Power Calculator</h2>
+    <div class="calculator-container">
+
+        <!-- Left Side - Input Form -->
+        <div class="input-container">
+            <div class="input-group">
+                <label for="parish">Select Parish:</label>
+                <select id="parish">
+                    <option value="">Choose parish...</option>
+                    <option value="clarendon">Clarendon</option>
+                    <option value="kingston">Kingston</option>
+                    <option value="st-andrew">St. Andrew</option>
+                    <option value="st-catherine">St. Catherine</option>
+                    <option value="manchester">Manchester</option>
+                    <option value="westmoreland">Westmoreland</option>
+                    <option value="st-ann">St. Ann</option>
+                    <option value="st-mary">St. Mary</option>
+                    <option value="st-thomas">St. Thomas</option>
+                    <option value="portland">Portland</option>
+                    <option value="st-james">St. James</option>
+                    <option value="trelawny">Trelawny</option>
+                    <option value="hanover">Hanover</option>
+                    <option value="st-elizabeth">St. Elizabeth</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="date">Date:</label>
+                <input type="date" id="date" value="2024-02-15">
+            </div>
+
+            <div class="input-group">
+                <label for="time">Time (24-hour):</label>
+                <input type="time" id="time" value="13:00">
+            </div>
+
+            <div class="input-group">
+                <label for="irradiance">Solar Irradiance (W/m²):</label>
+                <input type="number" id="irradiance" placeholder="e.g., 850" value="850">
+            </div>
+            
+            <button id="btn1">Calculate Solar Data</button>
+        </div>
+
+        <!-- Right Side - Output Display -->
+        <div class="output-group">
+            <h3>Solar Analysis Results</h3>
+            <div class="output-columns">
+                <!-- Column 1 -->
+                <div class="output-column">
+                    <div class="data-item">
+                        <label>Latitude (φ):</label>
+                        <span id="latitude">xxxxxxx</span>
+                    </div>
+                    <div class="data-item">
+                        <label>Day Number (dₙ):</label>
+                        <span id="day-number">xxxxxxx</span>
+                    </div>
+                    <div class="data-item">
+                        <label>Solar Declination (δ):</label>
+                        <span id="solar-declination">xxxxxxx</span>
+                    </div>
+                    <div class="data-item">
+                        <label>Hour Angle (h):</label>
+                        <span id="hour-angle">xxxxxxx</span>
+                    </div>
+                    <div class="data-item">
+                        <label>Solar Altitude (α):</label>
+                        <span id="solar-altitude">xxxxxxx</span>
+                    </div>
+                    <div class="data-item">
+                        <label>Zenith Angle (θz):</label>
+                        <span id="zenith-angle">xxxxxxx</span>
+                    </div>
+                </div>
+
+                <!-- Column 2 -->
+                <div class="output-column">
+                    <div class="data-item">
+                        <label>Solar Azimuth (γs):</label>
+                        <span id="solar-azimuth">xxxxxxx</span>
+                    </div>
+                    <div class="data-item">
+                        <label>Optimal Azimuth:</label>
+                        <span id="optimal-azimuth">xxxxxxx</span>
+                    </div>
+                    <div class="data-item">
+                        <label>Optimal Tilt Angle (β):</label>
+                        <span id="optimal-tilt">xxxxxxx</span>
+                    </div>
+                    <div class="data-item">
+                        <label>Peak Sun Hours (PSH):</label>
+                        <span id="peak-sun-hours">xxxxxxx</span>
+                    </div>
+                    <div class="data-item">
+                        <label>Daily Irradiation:</label>
+                        <span id="daily-irradiation">xxxxxxx</span>
+                    </div>
+                    <div class="data-item">
+                        <label>Incidence Angle (θ):</label>
+                        <span id="incidence-angle">xxxxxxx</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>    
+
+
+
+
+    <!-- ROI Calculator Section -->
+    <section id="roi" class="section">
+        <h2>Return on Investment Calculator</h2>
+        <div class="input-group">
+            <label for="system-cost">System Cost (JMD):</label>
+            <input type="number" id="system-cost" placeholder="e.g., 500000">
+        </div>
+        
+        <div class="input-group">
+            <label for="system-size">System Size (kW):</label>
+            <input type="number" id="system-size" placeholder="e.g., 5">
+        </div>
+        
+        <button onclick="calculateROI()">Calculate ROI</button>
+        
+        <div id="roi-results" class="results"></div>
+    </section>
+
+    </main>
+
+</body>
+</html>
